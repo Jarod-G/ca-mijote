@@ -11,10 +11,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -45,6 +48,11 @@ import fr.jarod.camijote.domain.planning.PlanningWeek
 import fr.jarod.camijote.notification.ReminderTexts
 import fr.jarod.camijote.ui.labelRes
 import fr.jarod.camijote.ui.theme.CaMijoteTheme
+import fr.jarod.camijote.ui.voice.VoiceActions
+import fr.jarod.camijote.ui.voice.VoiceOverlay
+import fr.jarod.camijote.ui.voice.VoiceUiState
+import fr.jarod.camijote.ui.voice.VoiceViewModel
+import fr.jarod.camijote.ui.voice.rememberVoiceActions
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -63,11 +71,21 @@ data class PlanningActions(
 )
 
 @Composable
-fun PlanningRoute(viewModel: PlanningViewModel = hiltViewModel()) {
+fun PlanningRoute(
+    viewModel: PlanningViewModel = hiltViewModel(),
+    voiceViewModel: VoiceViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     ShowPlanningMessages(viewModel, snackbar)
-    PlanningScreen(state = state, snackbarHostState = snackbar, actions = viewModel.toActions())
+    val voiceState by voiceViewModel.uiState.collectAsStateWithLifecycle()
+    PlanningScreen(
+        state = state,
+        snackbarHostState = snackbar,
+        actions = viewModel.toActions(),
+        voice = voiceState,
+        voiceActions = rememberVoiceActions(voiceViewModel, snackbar),
+    )
 }
 
 @Composable
@@ -114,11 +132,14 @@ fun PlanningScreen(
     state: PlanningUiState,
     snackbarHostState: SnackbarHostState,
     actions: PlanningActions,
+    voice: VoiceUiState,
+    voiceActions: VoiceActions,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = { MicButton(voiceActions.onMicClick) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.planning_title)) },
@@ -139,6 +160,7 @@ fun PlanningScreen(
         }
     }
     state.editor?.let { MealEditorSheet(it, actions.editor) }
+    VoiceOverlay(voice, voiceActions)
     if (state.confirmDuplicate) DuplicateDialog(actions)
 }
 
@@ -283,6 +305,22 @@ private fun PlanningScreenPreview() {
                     {},
                     MealEditorActions({}, {}, { _: Dish -> }, { _: Dish -> }, {}, {}, {}, {}),
                 ),
+            voice = VoiceUiState(),
+            voiceActions = VoiceActions.None,
+        )
+    }
+}
+
+@Composable
+private fun MicButton(onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        FloatingActionButton(onClick = onClick) {
+            Icon(Icons.Default.Mic, contentDescription = stringResource(R.string.voice_mic))
+        }
+        Text(
+            stringResource(R.string.voice_example),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(top = 4.dp),
         )
     }
 }

@@ -120,4 +120,26 @@
     <string name="duration_hours">%1$dh</string>
     <string name="duration_hours_minutes">%1$dh%2$02d</string>
     <string name="test_notification_text">Ceci est une notification de test : tout fonctionne !</string>
+
+    <!-- Voice -->
+    <string name="voice_mic">Dicter un menu</string>
+    <string name="voice_example">Ex : Mercredi midi, poulet curry, dessert yaourt</string>
+    <string name="voice_listening">Je t’écoute…</string>
+    <string name="voice_stop">Stop</string>
+    <string name="voice_rationale_title">Utiliser le micro ?</string>
+    <string name="voice_rationale_body">Le micro sert uniquement à comprendre les menus que tu dictes. Rien n’est enregistré ni conservé.</string>
+    <string name="voice_rationale_allow">Autoriser</string>
+    <string name="voice_review_title">Voilà ce que j’ai compris</string>
+    <string name="voice_confirm">Valider les repas</string>
+    <string name="voice_day_assumed">Jour non précisé : choisis le bon jour</string>
+    <string name="voice_slot_assumed">Repas non précisé : choisis le bon repas</string>
+    <string name="voice_nothing_understood">Je n’ai rien compris. Essaie : « mercredi midi, poulet curry ».</string>
+    <string name="voice_outside_window">Un repas est hors des deux semaines modifiables et a été ignoré.</string>
+    <string name="voice_permission_denied">Sans accès au micro, la dictée est impossible.</string>
+    <string name="voice_network_failure">La reconnaissance vocale a besoin de réseau.</string>
+    <string name="voice_failed">La reconnaissance vocale a échoué. Réessaie.</string>
+    <plurals name="voice_saved">
+        <item quantity="one">%1$d repas ajouté</item>
+        <item quantity="other">%1$d repas ajoutés</item>
+    </plurals>
 </resources>
