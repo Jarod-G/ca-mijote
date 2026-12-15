@@ -14,6 +14,7 @@ import fr.jarod.camijote.domain.planning.SavePlannedMeal
 import fr.jarod.camijote.domain.repository.DishRepository
 import fr.jarod.camijote.domain.repository.PlanningRepository
 import fr.jarod.camijote.domain.repository.SettingsRepository
+import fr.jarod.camijote.domain.voice.FoodLexicon
 import fr.jarod.camijote.domain.voice.ParsedMeal
 import fr.jarod.camijote.domain.voice.VoiceMealParser
 import fr.jarod.camijote.domain.voice.VoiceParseError
@@ -173,7 +174,7 @@ class VoiceViewModel
         }
 
         private suspend fun save(row: ReviewRow): Boolean {
-            val main = resolveDishRef(row.mainText, row.mainRef, DishCategory.OTHER)
+            val main = resolveDishRef(row.mainText, row.mainRef, FoodLexicon.categoryOf(row.mainText))
             val dessert = resolveDishRef(row.dessertText, row.dessertRef, DishCategory.DESSERT)
             if (main == null && dessert == null) return false
             val note = planningRepository.find(row.date, row.slot)?.note

@@ -64,6 +64,28 @@ class DishesViewModelTest {
         }
 
     @Test
+    fun `new dish category follows the name until the user chooses one`() =
+        runTest {
+            viewModel.uiState.test {
+                viewModel.onAddClick()
+                viewModel.onDraftNameChange("Cabillaud")
+                assertEquals(
+                    DishCategory.FISH,
+                    viewModel.uiState.value.draft
+                        ?.category,
+                )
+                viewModel.onDraftCategoryChange(DishCategory.VEGGIE)
+                viewModel.onDraftNameChange("Cabillaud pané")
+                assertEquals(
+                    DishCategory.VEGGIE,
+                    viewModel.uiState.value.draft
+                        ?.category,
+                )
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
     fun `a blank name is not saved`() =
         runTest {
             viewModel.uiState.test {

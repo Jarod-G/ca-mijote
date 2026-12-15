@@ -8,6 +8,7 @@ import fr.jarod.camijote.domain.model.DishCategory
 import fr.jarod.camijote.domain.model.DishId
 import fr.jarod.camijote.domain.repository.DishRepository
 import fr.jarod.camijote.domain.text.normalizedForSearch
+import fr.jarod.camijote.domain.voice.FoodLexicon
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,9 +23,14 @@ data class DishDraft(
     val id: DishId = DishId.UNSAVED,
     val name: String = "",
     val category: DishCategory = DishCategory.OTHER,
+    val categoryChosen: Boolean = false,
 ) {
     val isNew: Boolean get() = id == DishId.UNSAVED
     val canSave: Boolean get() = name.isNotBlank()
+
+    /** Renames the dish; until the user picks a category, it follows the guess made from the name. */
+    fun withName(newName: String): DishDraft =
+        if (categoryChosen) copy(name = newName) else copy(name = newName, category = FoodLexicon.categoryOf(newName))
 }
 
 data class DishesUiState(
@@ -69,13 +75,15 @@ class DishesViewModel
 
         fun onAddClick() = local.update { it.copy(draft = DishDraft()) }
 
-        fun onDishClick(dish: Dish) = local.update { it.copy(draft = DishDraft(dish.id, dish.name, dish.category)) }
+        fun onDishClick(dish: Dish) =
+            local.update {
+                it.copy(draft = DishDraft(dish.id, dish.name, dish.category, categoryChosen = true))
+            }
 
-        fun onDraftNameChange(name: String) =
-            local.update { state -> state.copy(draft = state.draft?.copy(name = name)) }
+        fun onDraftNameChange(name: String) = local.update { state -> state.copy(draft = state.draft?.withName(name)) }
 
         fun onDraftCategoryChange(category: DishCategory) =
-            local.update { state -> state.copy(draft = state.draft?.copy(category = category)) }
+            local.update { state -> state.copy(draft = state.draft?.copy(category = category, categoryChosen = true)) }
 
         fun onDraftDismiss() = local.update { it.copy(draft = null) }
 

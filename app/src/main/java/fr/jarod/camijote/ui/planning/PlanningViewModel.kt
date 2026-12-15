@@ -18,6 +18,7 @@ import fr.jarod.camijote.domain.repository.DishRepository
 import fr.jarod.camijote.domain.repository.PlanningRepository
 import fr.jarod.camijote.domain.repository.SettingsRepository
 import fr.jarod.camijote.domain.text.normalizedForSearch
+import fr.jarod.camijote.domain.voice.FoodLexicon
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -100,7 +101,7 @@ class PlanningViewModel
         fun onEditorSave() {
             val editor = local.value.editor ?: return
             viewModelScope.launch {
-                val main = resolveDishRef(editor.mainText, editor.mainRef, DishCategory.OTHER)
+                val main = resolveDishRef(editor.mainText, editor.mainRef, FoodLexicon.categoryOf(editor.mainText))
                 val dessert = resolveDishRef(editor.dessertText, editor.dessertRef, DishCategory.DESSERT)
                 val note = editor.note.trim().takeIf { it.isNotEmpty() }
                 handle(savePlannedMeal(PlannedMeal(editor.date, editor.slot, main, dessert, note)))

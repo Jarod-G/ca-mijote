@@ -134,6 +134,20 @@ class VoiceViewModelTest {
         }
 
     @Test
+    fun `new dishes get the category guessed from their name`() =
+        runTest {
+            val viewModel = viewModel(heard("ce soir lasagnes et flan"))
+            viewModel.onMicClick(permissionGranted = true)
+            viewModel.effects.test {
+                viewModel.onConfirm()
+                awaitItem()
+            }
+            val saved = dishes.dishes.value
+            assertEquals(DishCategory.PASTA, saved.first { it.name == "Lasagnes" }.category)
+            assertEquals(DishCategory.DESSERT, saved.first { it.name == "Flan" }.category)
+        }
+
+    @Test
     fun `changing the day or the meal clears the assumed hints`() =
         runTest {
             val viewModel = viewModel(heard("salade"))
