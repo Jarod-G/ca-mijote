@@ -12,6 +12,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import fr.jarod.camijote.domain.model.DishCategory
 import fr.jarod.camijote.domain.model.MealSlot
 
 /** Colors of one meal: a soft [container] for cards and a strong [badge] behind its icon. */
@@ -69,3 +70,14 @@ fun MealSlot.icon(): ImageVector =
         MealSlot.SNACK -> Icons.Filled.Cookie
         MealSlot.DINNER -> Icons.Filled.NightsStay
     }
+
+/** Color pair for a dish category, cycled over the four meal tints so every category has its own accent. */
+@Composable
+@ReadOnlyComposable
+fun MaterialTheme.categoryColors(category: DishCategory): MealColors =
+    mealPalette[
+        MealSlot.entries[
+            category.ordinal %
+                MealSlot.entries.size,
+        ],
+    ]

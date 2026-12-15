@@ -79,8 +79,8 @@
     <string name="dishes_title">Plats</string>
     <string name="dishes_search">Rechercher un plat</string>
     <string name="dishes_filter_all">Tous</string>
-    <string name="dishes_empty">Ta bibliothèque est vide. Ajoute ton premier plat !</string>
-    <string name="dishes_no_match">Aucun plat ne correspond.</string>
+    <string name="dishes_empty">Ajoute ton premier plat pour le retrouver en un tap au moment de planifier.</string>
+    <string name="dishes_no_match">Essaie un autre mot ou une autre catégorie.</string>
     <string name="dishes_add">Ajouter un plat</string>
     <string name="dishes_edit">Modifier le plat</string>
     <string name="dish_name">Nom du plat</string>
@@ -167,4 +167,8 @@
     <string name="category_emoji_egg">🍳</string>
     <string name="category_emoji_dessert">🍰</string>
     <string name="category_emoji_other">🍴</string>
+    <string name="dishes_empty_emoji">🥘</string>
+    <string name="dishes_empty_title">Ta bibliothèque est vide</string>
+    <string name="dishes_no_match_emoji">🔍</string>
+    <string name="dishes_no_match_title">Aucun plat trouvé</string>
 </resources>
