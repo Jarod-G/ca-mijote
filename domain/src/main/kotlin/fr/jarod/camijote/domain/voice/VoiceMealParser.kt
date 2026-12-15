@@ -1,6 +1,7 @@
 package fr.jarod.camijote.domain.voice
 
 import fr.jarod.camijote.domain.model.Dish
+import fr.jarod.camijote.domain.model.DishCategory
 import fr.jarod.camijote.domain.model.MealSlot
 import fr.jarod.camijote.domain.model.Settings
 import fr.jarod.camijote.domain.planning.PlanningWindow
@@ -24,7 +25,11 @@ class VoiceMealParser {
         library: List<Dish>,
     ): VoiceParseResult {
         val context = ParseContext(today, now, settings, library)
-        val meals = segment(tokenize(text), today).mapNotNull { it.toMeal(context) }
+        val meals =
+            segment(
+                tokenize(text),
+                today,
+            ).map { it.withImplicitDessert(library) }.mapNotNull { it.toMeal(context) }
         if (meals.isEmpty()) return VoiceParseResult(emptyList(), listOf(VoiceParseError.NothingUnderstood))
         val window = PlanningWindow.of(today)
         val (inside, outside) = meals.partition { it.date in window }
@@ -70,13 +75,40 @@ class VoiceMealParser {
         name: String,
         library: List<Dish>,
     ): ParsedDish {
-        val key = name.normalizedForSearch()
-        val match =
-            library
-                .map { it to jaroWinkler(key, it.name.normalizedForSearch()) }
-                .filter { (_, score) -> score >= MATCH_THRESHOLD }
-                .maxByOrNull { (_, score) -> score }
-                ?.first
+        val match = bestMatch(name, library)
         return ParsedDish(match?.name ?: name, match)
     }
 }
+
+private const val AND_KEY = "et"
+
+private fun bestMatch(
+    name: String,
+    library: List<Dish>,
+): Dish? {
+    val key = name.normalizedForSearch()
+    return library
+        .map { it to jaroWinkler(key, it.name.normalizedForSearch()) }
+        .filter { (_, score) -> score >= MATCH_THRESHOLD }
+        .maxByOrNull { (_, score) -> score }
+        ?.first
+}
+
+/**
+ * Without a spoken dessert marker, "X et Y" gets Y as dessert when Y looks like one: a known dessert term
+ * or a dessert of the [library]. Otherwise everything stays in the main dish.
+ */
+private fun RawSegment.withImplicitDessert(library: List<Dish>): RawSegment {
+    val cut = main.indexOfLast { it.key == AND_KEY }
+    if (dessert.isNotEmpty() || cut <= 0) return this
+    val head = main.subList(0, cut)
+    val tail = main.subList(cut + 1, main.size)
+    val tailName = dishName(tail)
+    val isDessert = tailName != null && dishName(head) != null && looksLikeDessert(tailName, library)
+    return if (isDessert) copy(main = head, dessert = tail) else this
+}
+
+private fun looksLikeDessert(
+    name: String,
+    library: List<Dish>,
+): Boolean = FoodLexicon.isDessert(name) || bestMatch(name, library)?.category == DishCategory.DESSERT

@@ -38,7 +38,34 @@ private val FILLERS = setOf("je", "pense", "qu", "on", "mange", "manger", "genre
 
 /** Articles and links removed at both ends of a dish name only, so "salade de la mer" stays whole. */
 private val EDGE_STOP_WORDS =
-    setOf("un", "une", "des", "du", "de", "la", "le", "les", "l", "d", "et", "au", "aux", "en", "pour")
+    setOf(
+        "un",
+        "une",
+        "des",
+        "du",
+        "de",
+        "la",
+        "le",
+        "les",
+        "l",
+        "d",
+        "et",
+        "au",
+        "aux",
+        "en",
+        "pour",
+        "ce",
+        "cette",
+        "mon",
+        "ma",
+        "mes",
+        "ton",
+        "ta",
+        "tes",
+        "son",
+        "sa",
+        "ses",
+    )
 
 private val WEEKDAYS =
     mapOf(
