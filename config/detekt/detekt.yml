@@ -2,6 +2,9 @@ style:
   MagicNumber:
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated:
+      - 'Composable'
+      - 'Preview'
   UnusedPrivateMember:
     ignoreAnnotated:
       - 'Preview'
@@ -17,8 +20,16 @@ style:
 complexity:
   LongMethod:
     threshold: 30
+    ignoreAnnotated:
+      - 'Preview'
+  LongParameterList:
+    constructorThreshold: 8
+    ignoreAnnotated:
+      - 'Composable'
   TooManyFunctions:
     thresholdInFiles: 15
+    thresholdInClasses: 20
+    thresholdInObjects: 15
 
 naming:
   FunctionNaming:

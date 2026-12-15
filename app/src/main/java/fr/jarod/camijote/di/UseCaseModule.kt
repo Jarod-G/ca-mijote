@@ -7,6 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import fr.jarod.camijote.domain.funmessage.FunMessagePicker
 import fr.jarod.camijote.domain.planning.DuplicateCurrentWeek
 import fr.jarod.camijote.domain.planning.PurgePastWeeks
+import fr.jarod.camijote.domain.planning.ResolveDishRef
 import fr.jarod.camijote.domain.planning.SavePlannedMeal
 import fr.jarod.camijote.domain.reminder.GetNextReminder
 import fr.jarod.camijote.domain.reminder.PrepareReminder
@@ -24,6 +25,9 @@ object UseCaseModule {
         planning: PlanningRepository,
         clock: Clock,
     ) = SavePlannedMeal(planning, clock)
+
+    @Provides
+    fun resolveDishRef(dishes: DishRepository) = ResolveDishRef(dishes)
 
     @Provides
     fun duplicateCurrentWeek(

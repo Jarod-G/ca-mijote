@@ -3,6 +3,101 @@
     <string name="app_name">Ça mijote</string>
     <string name="home_tagline">Sache toujours ce qu’on mange, sans y penser.</string>
 
+    <!-- Navigation -->
+    <string name="nav_planning">Planning</string>
+    <string name="nav_dishes">Plats</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- Common -->
+    <string name="action_next">Suivant</string>
+    <string name="action_back">Retour</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_confirm">Confirmer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_close">Fermer</string>
+
+    <!-- Meals -->
+    <string name="meal_breakfast">Petit-déjeuner</string>
+    <string name="meal_lunch">Déjeuner</string>
+    <string name="meal_snack">Goûter</string>
+    <string name="meal_dinner">Dîner</string>
+    <string name="schedule_weekday">Semaine</string>
+    <string name="schedule_weekend">Week-end</string>
+    <string name="schedule_enabled">%1$s activé</string>
+
+    <!-- Reminder settings -->
+    <string name="settings_schedules_title">Horaires des repas</string>
+    <string name="settings_lead_title">Rappel avant le repas</string>
+    <string name="settings_tone_title">Ton des notifications fun</string>
+    <string name="settings_fun_enabled">Notification fun</string>
+    <string name="settings_fun_timing_title">Moment de la notification fun</string>
+    <string name="settings_fun_timing_before">5 min avant le repas</string>
+    <string name="settings_fun_timing_after">Juste après le menu</string>
+    <string name="tone_sobre">Sobre</string>
+    <string name="tone_drole">Drôle</string>
+    <string name="tone_dramatique">Dramatique</string>
+    <string name="tone_chef">Chef</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_test_notification">Envoyer une notification de test</string>
+    <string name="settings_exact_alarm_title">Alarmes précises</string>
+    <string name="settings_exact_alarm_hint">Sans cette autorisation, les rappels peuvent arriver avec quelques minutes de décalage.</string>
+    <string name="settings_exact_alarm_action">Autoriser</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step">Étape %1$d sur %2$d</string>
+    <string name="onboarding_welcome_title">Bienvenue dans Ça mijote</string>
+    <string name="onboarding_welcome_body">Une notification une heure avant chaque repas, avec le plat et le dessert. Plus besoin d’y penser.</string>
+    <string name="onboarding_enable_notifications">Activer les notifications</string>
+    <string name="onboarding_notifications_granted">Les notifications sont activées</string>
+    <string name="onboarding_schedules_title">À quelle heure manges-tu ?</string>
+    <string name="onboarding_schedules_body">Active les repas qui t’intéressent et choisis l’heure en semaine et le week-end.</string>
+    <string name="onboarding_reminders_title">Rappels et petit mot du chef</string>
+    <string name="onboarding_finish">C’est parti !</string>
+
+    <!-- Planning -->
+    <string name="planning_title">Planning</string>
+    <string name="planning_tab_current">Cette semaine</string>
+    <string name="planning_tab_next">Semaine pro</string>
+    <string name="planning_duplicate">Dupliquer la semaine en cours vers la suivante</string>
+    <string name="planning_duplicate_title">Dupliquer la semaine ?</string>
+    <string name="planning_duplicate_body">Le planning de la semaine prochaine sera remplacé par celui de cette semaine.</string>
+    <string name="planning_duplicated">%1$d repas copiés vers la semaine prochaine</string>
+    <string name="planning_no_slots">Aucun repas n’est activé. Active-en dans les réglages.</string>
+    <string name="planning_slot_empty">Rien de prévu</string>
+    <string name="planning_outside_window">Cette date n’est plus modifiable.</string>
+    <string name="planning_day_format">%1$s à %2$s</string>
+    <string name="editor_title">%1$s · %2$s</string>
+    <string name="editor_main">Plat</string>
+    <string name="editor_dessert">Dessert</string>
+    <string name="editor_note">Note</string>
+    <string name="editor_clear">Vider</string>
+
+    <!-- Dishes -->
+    <string name="dishes_title">Plats</string>
+    <string name="dishes_search">Rechercher un plat</string>
+    <string name="dishes_filter_all">Tous</string>
+    <string name="dishes_empty">Ta bibliothèque est vide. Ajoute ton premier plat !</string>
+    <string name="dishes_no_match">Aucun plat ne correspond.</string>
+    <string name="dishes_add">Ajouter un plat</string>
+    <string name="dishes_edit">Modifier le plat</string>
+    <string name="dish_name">Nom du plat</string>
+    <string name="dish_category">Catégorie</string>
+    <string name="dish_delete_title">Supprimer « %1$s » ?</string>
+    <string name="dish_delete_body">Les repas déjà planifiés avec ce plat gardent son nom.</string>
+    <string name="category_pasta">Pâtes</string>
+    <string name="category_meat">Viande</string>
+    <string name="category_fish">Poisson</string>
+    <string name="category_veggie">Légumes</string>
+    <string name="category_soup">Soupe</string>
+    <string name="category_salad">Salade</string>
+    <string name="category_pizza">Pizza</string>
+    <string name="category_egg">Œufs</string>
+    <string name="category_dessert">Dessert</string>
+    <string name="category_other">Autre</string>
+
     <!-- Notifications -->
     <string name="channel_menu_name">Menu du repas</string>
     <string name="channel_menu_description">Rappel du plat et du dessert avant chaque repas</string>
