@@ -1,0 +1,189 @@
+{
+  "SOBRE": {
+    "ANY": [
+      "Au menu : {plat}.",
+      "Prochain repas : {plat}.",
+      "{plat} sera servi dans quelques minutes.",
+      "Le {repas} approche, {plat} est prévu.",
+      "C'est bientôt l'heure : {plat}.",
+      "Rappel : {plat} au programme.",
+      "{plat} est prévu pour ce {repas}.",
+      "Le {repas} est dans quelques minutes.",
+      "Pensez à vous mettre à table : {plat}.",
+      "Au programme du {repas} : {plat}.",
+      "À table dans peu de temps : {plat}.",
+      "Votre {repas} est planifié : {plat}.",
+      "Plus que quelques minutes avant {plat}.",
+      "Le menu du {repas} est prêt : {plat}.",
+      "Dessert prévu : {dessert}.",
+      "{plat}, puis {dessert}. Bon appétit."
+    ],
+    "PASTA": ["Des pâtes au menu : {plat}.", "{plat} : l'eau peut commencer à bouillir."],
+    "MEAT": ["De la viande au menu : {plat}.", "{plat} sera bientôt prêt."],
+    "FISH": ["Du poisson au menu : {plat}.", "{plat} : pensez à le sortir à temps."],
+    "VEGGIE": ["Des légumes au menu : {plat}.", "{plat} : un repas léger est prévu."],
+    "SOUP": ["De la soupe au menu : {plat}.", "{plat} vous attend, bien chaud."],
+    "SALAD": ["Une salade au menu : {plat}.", "{plat} : un repas frais est prévu."],
+    "PIZZA": ["Une pizza au menu : {plat}.", "{plat} est prévue pour ce {repas}."],
+    "EGG": ["Des œufs au menu : {plat}.", "{plat} sera vite prêt."]
+  },
+  "DROLE": {
+    "ANY": [
+      "{plat} t'attend. Il a mis son plus beau couvert.",
+      "Ton estomac vient de me demander où est {plat}.",
+      "Alerte {repas} : {plat} approche à vitesse grand V.",
+      "Si tu lis ça, c'est que ton ventre a déjà commencé à râler. {plat} arrive.",
+      "{plat} au {repas} : on ne rigole pas avec ça. Enfin, si.",
+      "Ton frigo a une annonce à faire : {plat} !",
+      "Les fourchettes s'échauffent. Au programme : {plat}.",
+      "Petit rappel de ton futur toi, affamé : {plat}.",
+      "Ce {repas}, c'est {plat}. Les autres options ont été éliminées.",
+      "{plat} compte sur toi. Ne le fais pas attendre.",
+      "Bip bip ! Livraison de bonheur prévue : {plat}.",
+      "On dirait bien que {plat} te fait de l'œil.",
+      "Mission du {repas} : {plat}. Tu l'acceptes ?",
+      "Ça sent le {plat} à l'horizon. Enfin, ça va sentir.",
+      "Ton assiette est vide et elle en souffre. {plat} à la rescousse !",
+      "{plat} d'abord, et {dessert} ensuite. L'ordre est sacré.",
+      "{dessert} te regarde déjà de loin. Mais {plat} passe en premier."
+    ],
+    "PASTA": [
+      "Les {plat} t'attendent. Elles commencent à douter de ton amour.",
+      "Une casserole d'eau bouillante te réclame. {plat} approche !"
+    ],
+    "MEAT": [
+      "{plat} grésille déjà dans ton imagination.",
+      "Les végétariens regardent ailleurs : {plat} arrive."
+    ],
+    "FISH": [
+      "{plat} nage vers ton assiette.",
+      "Il y a quelque chose de louche dans ton menu : {plat}. Ça sent bon, pourtant."
+    ],
+    "VEGGIE": [
+      "Tes légumes ont fait un effort : {plat}.",
+      "{plat} : cinq fruits et légumes, c'est dans la poche."
+    ],
+    "SOUP": [
+      "{plat} fume d'impatience.",
+      "Une soupe, ça se prépare avec amour : {plat} t'attend."
+    ],
+    "SALAD": [
+      "{plat} est bien assaisonnée et prête à te séduire.",
+      "Les feuilles de ta salade ont fait la queue pour toi : {plat}."
+    ],
+    "PIZZA": [
+      "{plat} arrive, ronde et généreuse.",
+      "Une pizza, c'est comme un câlin à partager. Ou pas : {plat}."
+    ],
+    "EGG": [
+      "{plat} : tu vas casser la croûte, au sens propre.",
+      "Rien ne sert de courir, {plat} est cuit à point."
+    ]
+  },
+  "DRAMATIQUE": {
+    "ANY": [
+      "Le destin de ce {repas} repose sur {plat}.",
+      "Les heures sombres de la faim touchent à leur fin. {plat} approche.",
+      "Dans quelques instants, {plat} entrera dans ta vie. Prépare-toi.",
+      "Ô {plat}, toi qui rassembles les cœurs et remplis les ventres !",
+      "L'heure est grave : {plat} t'attend, et il ne pardonne pas le retard.",
+      "Rien ne sera plus jamais comme avant le {repas} : {plat} est là.",
+      "Les étoiles se sont alignées pour {plat}. Ne gâche pas ce moment.",
+      "Le monde retient son souffle. {plat} va être servi.",
+      "Dans l'ombre de ta cuisine, {plat} attend son heure.",
+      "Ce {repas} entrera dans l'histoire. Au menu : {plat}.",
+      "Les violons jouent : {plat} fait son entrée.",
+      "Tu croyais pouvoir y échapper ? {plat} est prévu.",
+      "Ton ventre gronde comme l'orage. Seul {plat} peut l'apaiser.",
+      "Le rideau se lève sur {plat}. Silence, on mange.",
+      "C'est le moment de vérité : {plat} ou rien.",
+      "Après {plat}, un dernier acte t'attend : {dessert}.",
+      "{dessert} guette dans les coulisses. Mais d'abord, {plat}."
+    ],
+    "PASTA": [
+      "Les {plat} se sont battues pour arriver jusqu'à toi.",
+      "L'eau bout, le destin des pâtes est scellé : {plat}."
+    ],
+    "MEAT": [
+      "{plat} : un festin digne des plus grandes batailles.",
+      "Le sang des gourmands bout dans leurs veines : {plat} approche."
+    ],
+    "FISH": [
+      "{plat} a traversé les océans pour toi.",
+      "Les vagues se calment : {plat} est servi."
+    ],
+    "VEGGIE": [
+      "La terre a offert le meilleur d'elle-même : {plat}.",
+      "{plat} : la nature a parlé, et elle a bon goût."
+    ],
+    "SOUP": [
+      "Dans la brume de la marmite naît {plat}.",
+      "{plat} : la chaleur qui réconforte les âmes brisées."
+    ],
+    "SALAD": [
+      "{plat} : fraîcheur et éclat, un souffle de printemps.",
+      "Les feuilles tremblent d'impatience : {plat} !"
+    ],
+    "PIZZA": [
+      "{plat} : le soleil lui-même s'est invité dans ton assiette.",
+      "Rond comme la lune, chaud comme le feu : {plat}."
+    ],
+    "EGG": [
+      "{plat} : de la fragilité naît la gloire.",
+      "L'œuf ou la poule ? Peu importe, {plat} t'attend."
+    ]
+  },
+  "CHEF": {
+    "ANY": [
+      "Chef, le {repas} est à lancer : {plat}.",
+      "En cuisine ! {plat} doit partir dans quelques minutes.",
+      "Mise en place terminée ? {plat} arrive au passe.",
+      "Le service du {repas} commence bientôt : {plat}.",
+      "Chef, {plat} n'attend pas. Tablier et couteau !",
+      "On vérifie l'assaisonnement avant de servir {plat}.",
+      "Coup de feu en vue : {plat} au menu du {repas}.",
+      "Un bon plat commence par une bonne organisation : {plat}.",
+      "Les assiettes sont chaudes ? {plat} arrive.",
+      "Le chef a décidé : {plat} pour ce {repas}.",
+      "Attention, ça va chauffer : {plat} !",
+      "Dressage soigné exigé pour {plat}.",
+      "Goûtez, rectifiez, servez : {plat}.",
+      "Vous avez cinq minutes, Chef : {plat} doit être parfait.",
+      "La brigade est prête pour {plat}. Et vous ?",
+      "Pour finir en beauté : {dessert}, après {plat}.",
+      "Le dessert du jour, {dessert}, mérite un beau dressage."
+    ],
+    "PASTA": [
+      "Cuisson al dente exigée pour {plat}, Chef.",
+      "Pâtes à surveiller de près : {plat}. Une minute de trop et c'est raté."
+    ],
+    "MEAT": [
+      "Pensez à laisser reposer la viande : {plat}.",
+      "{plat} : saisissez à feu vif, puis laissez reposer."
+    ],
+    "FISH": [
+      "Cuisson délicate pour {plat}, Chef : pas une minute de trop.",
+      "{plat} : la fraîcheur avant tout."
+    ],
+    "VEGGIE": [
+      "Légumes de saison pour {plat} : cuisson croquante, Chef.",
+      "{plat} : respectez les couleurs, elles font la moitié du plat."
+    ],
+    "SOUP": [
+      "{plat} : on mijote doucement, on goûte et on rectifie.",
+      "Une bonne soupe se sert bien chaude : {plat}."
+    ],
+    "SALAD": [
+      "Assaisonnez au dernier moment : {plat}.",
+      "{plat} : feuilles bien essorées, vinaigrette à la dernière minute."
+    ],
+    "PIZZA": [
+      "Four bien chaud pour {plat}, Chef.",
+      "{plat} : pâte fine, garniture généreuse, cuisson rapide."
+    ],
+    "EGG": [
+      "Cuisson de précision pour {plat} : surveillez le chrono.",
+      "{plat} : douceur et patience, Chef."
+    ]
+  }
+}
