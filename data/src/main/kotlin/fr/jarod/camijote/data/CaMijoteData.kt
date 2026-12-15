@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import fr.jarod.camijote.data.db.CaMijoteDatabase
+import fr.jarod.camijote.data.db.Migrations
 import fr.jarod.camijote.data.repository.DataStoreFunMessageRepository
 import fr.jarod.camijote.data.repository.DataStoreSettingsRepository
 import fr.jarod.camijote.data.repository.RoomDishRepository
@@ -23,7 +24,13 @@ class CaMijoteData(
     context: Context,
 ) {
     private val appContext = context.applicationContext
-    private val database = Room.databaseBuilder(appContext, CaMijoteDatabase::class.java, DATABASE_NAME).build()
+
+    @Suppress("SpreadOperator") // runs once at startup on a tiny array
+    private val database =
+        Room
+            .databaseBuilder(appContext, CaMijoteDatabase::class.java, DATABASE_NAME)
+            .addMigrations(*Migrations.ALL)
+            .build()
 
     val settings: SettingsRepository = DataStoreSettingsRepository(appContext.preferences)
 

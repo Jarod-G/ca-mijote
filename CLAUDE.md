@@ -35,6 +35,7 @@ Dépendances : `app → data → domain`, `app → domain`. Jamais l'inverse.
 - Tout le `:domain` est testé unitairement, en particulier le parseur vocal (cas listés dans SPEC.md) et le calcul des prochains rappels.
 - Mappers et repositories de `:data` testés (Room in-memory).
 - Un ViewModel = au moins les cas nominaux testés avec Turbine.
+- Room : `exportSchema = true`, schémas versionnés dans `data/schemas`. Toute modif du schéma = nouvelle version + `Migration` explicite dans `Migrations.ALL` + test `MigrationTestHelper` (`data/.../db/MigrationTest.kt`). Jamais de `fallbackToDestructiveMigration`.
 
 ## Commandes
 - Build : `./gradlew assembleDebug`
