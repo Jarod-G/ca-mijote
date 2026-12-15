@@ -23,6 +23,7 @@ internal data class SettingsDto(
     val funTone: String,
     val funNotificationEnabled: Boolean,
     val funTiming: String,
+    val dynamicColors: Boolean = false,
 )
 
 internal fun Settings.toDto(): SettingsDto =
@@ -35,6 +36,7 @@ internal fun Settings.toDto(): SettingsDto =
         funTone = funTone.name,
         funNotificationEnabled = funNotificationEnabled,
         funTiming = funTiming.name,
+        dynamicColors = dynamicColors,
     )
 
 /** Unknown enum names fall back to the defaults so an older or newer stored value never crashes the app. */
@@ -46,6 +48,7 @@ internal fun SettingsDto.toDomain(): Settings {
         funTone = FunTone.entries.firstOrNull { it.name == funTone } ?: defaults.funTone,
         funNotificationEnabled = funNotificationEnabled,
         funTiming = FunTiming.entries.firstOrNull { it.name == funTiming } ?: defaults.funTiming,
+        dynamicColors = dynamicColors,
     )
 }
 

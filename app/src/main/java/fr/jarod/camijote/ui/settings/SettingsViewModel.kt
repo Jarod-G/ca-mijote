@@ -42,6 +42,8 @@ class SettingsViewModel
 
         fun onFunTimingChange(timing: FunTiming) = update { it.copy(funTiming = timing) }
 
+        fun onDynamicColorsChange(enabled: Boolean) = update { it.copy(dynamicColors = enabled) }
+
         fun onTestNotificationClick() {
             viewModelScope.launch { notifier.postTest() }
         }

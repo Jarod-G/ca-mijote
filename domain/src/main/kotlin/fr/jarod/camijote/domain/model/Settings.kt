@@ -9,6 +9,7 @@ data class Settings(
     val funTone: FunTone,
     val funNotificationEnabled: Boolean,
     val funTiming: FunTiming,
+    val dynamicColors: Boolean = false,
 ) {
     /** Schedule of [slot], or `null` when it is not configured. */
     fun scheduleOf(slot: MealSlot): MealSchedule? = schedules.firstOrNull { it.slot == slot }

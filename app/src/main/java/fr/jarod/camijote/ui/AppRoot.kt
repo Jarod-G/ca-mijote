@@ -30,6 +30,7 @@ import fr.jarod.camijote.ui.dishes.DishesRoute
 import fr.jarod.camijote.ui.onboarding.OnboardingRoute
 import fr.jarod.camijote.ui.planning.PlanningRoute
 import fr.jarod.camijote.ui.settings.SettingsRoute
+import fr.jarod.camijote.ui.theme.CaMijoteTheme
 
 private enum class Destination(
     val route: String,
@@ -44,10 +45,13 @@ private enum class Destination(
 @Composable
 fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
     val onboardingDone by viewModel.onboardingDone.collectAsStateWithLifecycle()
-    when (onboardingDone) {
-        null -> Unit
-        false -> OnboardingRoute()
-        true -> MainScaffold()
+    val dynamicColors by viewModel.dynamicColors.collectAsStateWithLifecycle()
+    CaMijoteTheme(dynamicColor = dynamicColors) {
+        when (onboardingDone) {
+            null -> Unit
+            false -> OnboardingRoute()
+            true -> MainScaffold()
+        }
     }
 }
 
