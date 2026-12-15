@@ -46,3 +46,18 @@ fun DishCategory.labelRes(): Int =
         DishCategory.DESSERT -> R.string.category_dessert
         DishCategory.OTHER -> R.string.category_other
     }
+
+@StringRes
+fun DishCategory.emojiRes(): Int =
+    when (this) {
+        DishCategory.PASTA -> R.string.category_emoji_pasta
+        DishCategory.MEAT -> R.string.category_emoji_meat
+        DishCategory.FISH -> R.string.category_emoji_fish
+        DishCategory.VEGGIE -> R.string.category_emoji_veggie
+        DishCategory.SOUP -> R.string.category_emoji_soup
+        DishCategory.SALAD -> R.string.category_emoji_salad
+        DishCategory.PIZZA -> R.string.category_emoji_pizza
+        DishCategory.EGG -> R.string.category_emoji_egg
+        DishCategory.DESSERT -> R.string.category_emoji_dessert
+        DishCategory.OTHER -> R.string.category_emoji_other
+    }

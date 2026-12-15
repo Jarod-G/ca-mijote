@@ -142,4 +142,29 @@
         <item quantity="one">%1$d repas ajouté</item>
         <item quantity="other">%1$d repas ajoutés</item>
     </plurals>
+
+    <!-- Refonte UI -->
+    <string name="duration_days_hours">%1$dj %2$dh</string>
+    <string name="planning_next_title">Prochain repas</string>
+    <string name="planning_next_in">dans %1$s</string>
+    <string name="planning_next_empty_emoji">🍳</string>
+    <string name="planning_next_empty_title">Rien au menu pour l’instant</string>
+    <string name="planning_next_empty_body">Dicte ton prochain repas avec le micro ou touche un créneau ci-dessous.</string>
+    <string name="planning_add">Ajouter</string>
+    <string name="planning_today">Aujourd’hui</string>
+    <string name="planning_tomorrow">Demain</string>
+    <string name="planning_dessert_line">🍰 %1$s</string>
+    <string name="planning_no_slots_emoji">🍽️</string>
+    <string name="planning_no_slots_title">Aucun repas activé</string>
+    <string name="planning_slot_time">%1$s · %2$s</string>
+    <string name="category_emoji_pasta">🍝</string>
+    <string name="category_emoji_meat">🍗</string>
+    <string name="category_emoji_fish">🐟</string>
+    <string name="category_emoji_veggie">🥦</string>
+    <string name="category_emoji_soup">🍲</string>
+    <string name="category_emoji_salad">🥗</string>
+    <string name="category_emoji_pizza">🍕</string>
+    <string name="category_emoji_egg">🍳</string>
+    <string name="category_emoji_dessert">🍰</string>
+    <string name="category_emoji_other">🍴</string>
 </resources>

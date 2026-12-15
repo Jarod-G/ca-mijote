@@ -65,6 +65,20 @@ class PlanningViewModelTest {
         }
 
     @Test
+    fun `next meal is the first upcoming planned meal with its countdown`() =
+        runTest {
+            planning.save(PlannedMeal(wednesday, MealSlot.BREAKFAST, DishRef(DishId(1), "Pancakes"), null, null))
+            planning.save(PlannedMeal(wednesday, MealSlot.DINNER, DishRef(DishId(2), "Pizza"), null, null))
+            planning.save(PlannedMeal(wednesday, MealSlot.LUNCH, DishRef(DishId(3), "Curry"), null, null))
+            viewModel().uiState.test {
+                val next = expectMostRecentItem().nextMeal
+                assertEquals("Curry", next?.meal?.main?.name)
+                assertEquals(150L, next?.minutesUntil)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
     fun `next week tab shows the following days`() =
         runTest {
             val viewModel = viewModel()

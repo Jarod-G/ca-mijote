@@ -18,12 +18,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import fr.jarod.camijote.R
 import fr.jarod.camijote.domain.model.Dish
+import fr.jarod.camijote.ui.components.MealBadge
 import fr.jarod.camijote.ui.labelRes
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -77,10 +81,17 @@ fun MealEditorSheet(
 
 @Composable
 private fun EditorTitle(editor: MealEditor) {
-    Text(
-        stringResource(R.string.editor_title, stringResource(editor.slot.labelRes()), editor.date.format(DayFormatter)),
-        style = MaterialTheme.typography.titleLarge,
-    )
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        MealBadge(editor.slot, size = 44.dp)
+        Text(
+            stringResource(
+                R.string.editor_title,
+                stringResource(editor.slot.labelRes()),
+                editor.date.format(DayFormatter),
+            ),
+            style = MaterialTheme.typography.titleLarge,
+        )
+    }
 }
 
 @Composable
@@ -127,6 +138,12 @@ private fun DishField(
 private fun EditorButtons(actions: MealEditorActions) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         TextButton(onClick = actions.onClear) { Text(stringResource(R.string.editor_clear)) }
-        Button(onClick = actions.onSave) { Text(stringResource(R.string.action_save)) }
+        val haptics = LocalHapticFeedback.current
+        Button(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                actions.onSave()
+            },
+        ) { Text(stringResource(R.string.action_save)) }
     }
 }

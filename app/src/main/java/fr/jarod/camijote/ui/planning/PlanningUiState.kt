@@ -32,11 +32,19 @@ data class MealEditor(
     val dessertSuggestions: List<Dish> = emptyList(),
 )
 
+/** The meal coming up first, with the time left before it starts. */
+data class NextMealUi(
+    val meal: PlannedMeal,
+    val time: LocalTime,
+    val minutesUntil: Long,
+)
+
 data class PlanningUiState(
     val week: PlanningWeek = PlanningWeek.CURRENT,
     val days: List<DayUi> = emptyList(),
     val hasEnabledSlots: Boolean = true,
     val today: LocalDate = LocalDate.MIN,
+    val nextMeal: NextMealUi? = null,
     val editor: MealEditor? = null,
     val confirmDuplicate: Boolean = false,
 )

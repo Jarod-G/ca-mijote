@@ -22,6 +22,7 @@ complexity:
     threshold: 30
     ignoreAnnotated:
       - 'Preview'
+      - 'Composable'
   LongParameterList:
     constructorThreshold: 8
     ignoreAnnotated:

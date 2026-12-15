@@ -20,16 +20,21 @@ import fr.jarod.camijote.domain.repository.SettingsRepository
 import fr.jarod.camijote.domain.text.normalizedForSearch
 import fr.jarod.camijote.domain.voice.FoodLexicon
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Clock
+import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalDateTime
 import javax.inject.Inject
 
 /** One-off messages for the screen. */
@@ -51,7 +56,7 @@ class PlanningViewModel
         private val savePlannedMeal: SavePlannedMeal,
         private val duplicateCurrentWeek: DuplicateCurrentWeek,
         private val resolveDishRef: ResolveDishRef,
-        clock: Clock,
+        private val clock: Clock,
     ) : ViewModel() {
         private val today = LocalDate.now(clock)
         private val window = PlanningWindow.of(today)
@@ -66,8 +71,9 @@ class PlanningViewModel
                 planningRepository.observe(window.currentWeekStart, window.end),
                 dishRepository.observeAll(),
                 local,
-            ) { settings, meals, dishes, local ->
-                buildState(settings, meals, dishes, local)
+                ticker(clock),
+            ) { settings, meals, dishes, local, now ->
+                buildState(settings, meals, dishes, local, now)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), PlanningUiState())
 
         fun onWeekSelected(week: PlanningWeek) = local.update { it.copy(week = week) }
@@ -132,6 +138,7 @@ class PlanningViewModel
             meals: List<PlannedMeal>,
             dishes: List<Dish>,
             local: LocalState,
+            now: LocalDateTime,
         ): PlanningUiState {
             val byKey = meals.associateBy { it.date to it.slot }
             val enabled = settings.schedules.filter { it.enabled }
@@ -143,7 +150,8 @@ class PlanningViewModel
                 week = local.week,
                 days = days,
                 hasEnabledSlots = enabled.isNotEmpty(),
-                today = today,
+                today = now.toLocalDate(),
+                nextMeal = nextMealOf(settings, meals, now),
                 editor = local.editor?.withSuggestions(dishes),
                 confirmDuplicate = local.confirmDuplicate,
             )
@@ -199,3 +207,27 @@ private fun mealEditorOf(
         dessertRef = meal?.dessert,
         note = meal?.note.orEmpty(),
     )
+
+private const val TICK_MILLIS = 30_000L
+
+private fun ticker(clock: Clock): Flow<LocalDateTime> =
+    flow {
+        while (true) {
+            emit(LocalDateTime.now(clock))
+            delay(TICK_MILLIS)
+        }
+    }
+
+private fun nextMealOf(
+    settings: Settings,
+    meals: List<PlannedMeal>,
+    now: LocalDateTime,
+): NextMealUi? =
+    meals
+        .filter { it.hasMenu }
+        .mapNotNull { meal ->
+            settings.scheduleOf(meal.slot)?.takeIf { it.enabled }?.let { meal to it.timeOn(meal.date) }
+        }.map { (meal, time) -> Triple(meal, time, LocalDateTime.of(meal.date, time)) }
+        .filter { (_, _, at) -> at > now }
+        .minByOrNull { (_, _, at) -> at }
+        ?.let { (meal, time, at) -> NextMealUi(meal, time, Duration.between(now, at).toMinutes()) }
