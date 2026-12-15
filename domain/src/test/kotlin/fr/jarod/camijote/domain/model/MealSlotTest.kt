@@ -1,4 +1,4 @@
-package fr.jarod.camijote.domain
+package fr.jarod.camijote.domain.model
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
