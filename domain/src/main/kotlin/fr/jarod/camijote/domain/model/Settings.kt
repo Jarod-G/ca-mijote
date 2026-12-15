@@ -13,6 +13,10 @@ data class Settings(
     /** Schedule of [slot], or `null` when it is not configured. */
     fun scheduleOf(slot: MealSlot): MealSchedule? = schedules.firstOrNull { it.slot == slot }
 
+    /** Copy where the schedule of [updated]'s slot is replaced by [updated]. */
+    fun withSchedule(updated: MealSchedule): Settings =
+        copy(schedules = schedules.map { if (it.slot == updated.slot) updated else it })
+
     companion object {
         const val DEFAULT_LEAD_MINUTES = 60
 
