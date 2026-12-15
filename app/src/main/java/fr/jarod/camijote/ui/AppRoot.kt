@@ -1,12 +1,17 @@
 package fr.jarod.camijote.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -31,6 +36,9 @@ import fr.jarod.camijote.ui.onboarding.OnboardingRoute
 import fr.jarod.camijote.ui.planning.PlanningRoute
 import fr.jarod.camijote.ui.settings.SettingsRoute
 import fr.jarod.camijote.ui.theme.CaMijoteTheme
+
+private const val NAV_MILLIS = 260
+private const val NAV_SLIDE_DIVISOR = 24
 
 private enum class Destination(
     val route: String,
@@ -59,7 +67,21 @@ fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
 private fun MainScaffold() {
     val navController = rememberNavController()
     Scaffold(bottomBar = { BottomBar(navController) }) { padding ->
-        NavHost(navController, startDestination = Destination.PLANNING.route, modifier = Modifier.padding(padding)) {
+        NavHost(
+            navController,
+            startDestination = Destination.PLANNING.route,
+            modifier = Modifier.padding(padding),
+            enterTransition = {
+                fadeIn(tween(NAV_MILLIS)) +
+                    slideInVertically(tween(NAV_MILLIS)) { it / NAV_SLIDE_DIVISOR }
+            },
+            exitTransition = { fadeOut(tween(NAV_MILLIS / 2)) },
+            popEnterTransition = {
+                fadeIn(tween(NAV_MILLIS)) +
+                    slideInVertically(tween(NAV_MILLIS)) { it / NAV_SLIDE_DIVISOR }
+            },
+            popExitTransition = { fadeOut(tween(NAV_MILLIS / 2)) },
+        ) {
             composable(Destination.PLANNING.route) { PlanningRoute() }
             composable(Destination.DISHES.route) { DishesRoute() }
             composable(Destination.SETTINGS.route) { SettingsRoute() }
@@ -70,7 +92,7 @@ private fun MainScaffold() {
 @Composable
 private fun BottomBar(navController: NavHostController) {
     val backStack by navController.currentBackStackEntryAsState()
-    NavigationBar {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         Destination.entries.forEach { destination ->
             NavigationBarItem(
                 selected = backStack?.destination?.hierarchy?.any { it.route == destination.route } == true,
