@@ -1,0 +1,20 @@
+style:
+  MaxLineLength:
+    maxLineLength: 120
+  ReturnCount:
+    max: 3
+  ForbiddenComment:
+    comments:
+      - 'TODO:'
+      - 'FIXME:'
+
+complexity:
+  LongMethod:
+    allowedLines: 30
+  TooManyFunctions:
+    allowedFunctionsPerFile: 15
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
