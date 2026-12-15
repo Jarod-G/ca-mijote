@@ -1,18 +1,24 @@
 style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - 'Preview'
   MaxLineLength:
     maxLineLength: 120
   ReturnCount:
     max: 3
   ForbiddenComment:
-    comments:
+    values:
       - 'TODO:'
       - 'FIXME:'
 
 complexity:
   LongMethod:
-    allowedLines: 30
+    threshold: 30
   TooManyFunctions:
-    allowedFunctionsPerFile: 15
+    thresholdInFiles: 15
 
 naming:
   FunctionNaming:

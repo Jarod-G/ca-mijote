@@ -1,5 +1,5 @@
-import dev.detekt.gradle.Detekt
-import dev.detekt.gradle.extensions.DetektExtension
+import io.gitlab.arturbosch.detekt.Detekt
+import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 plugins {
@@ -14,7 +14,7 @@ plugins {
 }
 
 subprojects {
-    apply(plugin = "dev.detekt")
+    apply(plugin = "io.gitlab.arturbosch.detekt")
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     extensions.configure<DetektExtension> {
