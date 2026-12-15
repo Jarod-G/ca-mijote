@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,13 +53,17 @@ fun SettingsRoute(viewModel: SettingsViewModel = hiltViewModel()) {
         state = state,
         exactAlarmsMissing = !exactAllowed,
         formatLead = texts::formatLead,
-        onScheduleChange = viewModel::onScheduleChange,
-        onLeadMinutesChange = viewModel::onLeadMinutesChange,
-        onToneChange = viewModel::onToneChange,
-        onFunEnabledChange = viewModel::onFunEnabledChange,
-        onFunTimingChange = viewModel::onFunTimingChange,
-        onTestNotificationClick = viewModel::onTestNotificationClick,
-        onAllowExactAlarmsClick = { openExactAlarmSettings(context) },
+        actions =
+            SettingsActions(
+                onScheduleChange = viewModel::onScheduleChange,
+                onLeadMinutesChange = viewModel::onLeadMinutesChange,
+                onToneChange = viewModel::onToneChange,
+                onFunEnabledChange = viewModel::onFunEnabledChange,
+                onFunTimingChange = viewModel::onFunTimingChange,
+                onDynamicColorsChange = viewModel::onDynamicColorsChange,
+                onTestNotificationClick = viewModel::onTestNotificationClick,
+                onAllowExactAlarmsClick = { openExactAlarmSettings(context) },
+            ),
     )
 }
 
@@ -80,61 +86,106 @@ fun SettingsScreen(
     state: SettingsUiState,
     exactAlarmsMissing: Boolean,
     formatLead: (Int) -> String,
-    onScheduleChange: (MealSchedule) -> Unit,
-    onLeadMinutesChange: (Int) -> Unit,
-    onToneChange: (FunTone) -> Unit,
-    onFunEnabledChange: (Boolean) -> Unit,
-    onFunTimingChange: (FunTiming) -> Unit,
-    onTestNotificationClick: () -> Unit,
-    onAllowExactAlarmsClick: () -> Unit,
+    actions: SettingsActions,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) },
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(R.string.settings_title),
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+            )
+        },
     ) { padding ->
         Column(
             Modifier
                 .padding(padding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             val settings = state.settings
-            SectionTitle(stringResource(R.string.settings_schedules_title))
-            MealSchedulesEditor(settings.schedules, onScheduleChange)
-            SectionTitle(stringResource(R.string.settings_lead_title))
-            LeadTimeSelector(settings.reminderLeadMinutes, formatLead, onLeadMinutesChange)
-            FunSection(settings, onFunEnabledChange, onToneChange, onFunTimingChange)
-            if (exactAlarmsMissing) {
-                ExactAlarmHint(onAllowExactAlarmsClick)
+            SectionTitle(
+                stringResource(R.string.settings_schedules_title),
+                emoji = stringResource(R.string.emoji_schedules),
+            )
+            MealSchedulesEditor(settings.schedules, actions.onScheduleChange)
+            SectionTitle(stringResource(R.string.settings_lead_title), emoji = stringResource(R.string.emoji_lead))
+            SettingsCard { LeadTimeSelector(settings.reminderLeadMinutes, formatLead, actions.onLeadMinutesChange) }
+            SectionTitle(stringResource(R.string.settings_fun_section), emoji = stringResource(R.string.emoji_fun))
+            FunSection(settings, actions)
+            SectionTitle(
+                stringResource(R.string.settings_appearance_title),
+                emoji = stringResource(R.string.emoji_appearance),
+            )
+            AppearanceSection(settings.dynamicColors, actions.onDynamicColorsChange)
+            if (exactAlarmsMissing) ExactAlarmHint(actions.onAllowExactAlarmsClick)
+            Button(onClick = actions.onTestNotificationClick, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                Text(stringResource(R.string.settings_test_notification))
             }
-            Button(onClick = onTestNotificationClick) { Text(stringResource(R.string.settings_test_notification)) }
+        }
+    }
+}
+
+data class SettingsActions(
+    val onScheduleChange: (MealSchedule) -> Unit,
+    val onLeadMinutesChange: (Int) -> Unit,
+    val onToneChange: (FunTone) -> Unit,
+    val onFunEnabledChange: (Boolean) -> Unit,
+    val onFunTimingChange: (FunTiming) -> Unit,
+    val onDynamicColorsChange: (Boolean) -> Unit,
+    val onTestNotificationClick: () -> Unit,
+    val onAllowExactAlarmsClick: () -> Unit,
+)
+
+@Composable
+private fun FunSection(
+    settings: Settings,
+    actions: SettingsActions,
+) {
+    SettingsCard {
+        SwitchRow(
+            stringResource(R.string.settings_fun_enabled),
+            settings.funNotificationEnabled,
+            actions.onFunEnabledChange,
+        )
+        if (settings.funNotificationEnabled) {
+            Text(stringResource(R.string.settings_tone_title), style = MaterialTheme.typography.labelLarge)
+            FunToneSelector(settings.funTone, actions.onToneChange)
+            Text(stringResource(R.string.settings_fun_timing_title), style = MaterialTheme.typography.labelLarge)
+            FunTimingSelector(settings.funTiming, actions.onFunTimingChange)
         }
     }
 }
 
 @Composable
-private fun FunSection(
-    settings: Settings,
-    onFunEnabledChange: (Boolean) -> Unit,
-    onToneChange: (FunTone) -> Unit,
-    onFunTimingChange: (FunTiming) -> Unit,
+private fun AppearanceSection(
+    dynamicColors: Boolean,
+    onChange: (Boolean) -> Unit,
 ) {
-    SwitchRow(stringResource(R.string.settings_fun_enabled), settings.funNotificationEnabled, onFunEnabledChange)
-    if (settings.funNotificationEnabled) {
-        SectionTitle(stringResource(R.string.settings_tone_title))
-        FunToneSelector(settings.funTone, onToneChange)
-        SectionTitle(stringResource(R.string.settings_fun_timing_title))
-        FunTimingSelector(settings.funTiming, onFunTimingChange)
+    SettingsCard {
+        SwitchRow(stringResource(R.string.settings_dynamic_colors), dynamicColors, onChange)
+        Text(
+            stringResource(R.string.settings_dynamic_colors_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Composable
 private fun ExactAlarmHint(onAllowClick: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SectionTitle(stringResource(R.string.settings_exact_alarm_title))
+    SectionTitle(stringResource(R.string.settings_exact_alarm_title), emoji = stringResource(R.string.emoji_alarms))
+    SettingsCard {
         Text(stringResource(R.string.settings_exact_alarm_hint), style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = onAllowClick) { Text(stringResource(R.string.settings_exact_alarm_action)) }
     }
@@ -143,18 +194,12 @@ private fun ExactAlarmHint(onAllowClick: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenPreview() {
-    CaMijoteTheme(dynamicColor = false) {
+    CaMijoteTheme {
         SettingsScreen(
             state = SettingsUiState(),
             exactAlarmsMissing = true,
             formatLead = { "$it min" },
-            onScheduleChange = {},
-            onLeadMinutesChange = {},
-            onToneChange = {},
-            onFunEnabledChange = {},
-            onFunTimingChange = {},
-            onTestNotificationClick = {},
-            onAllowExactAlarmsClick = {},
+            actions = SettingsActions({}, {}, {}, {}, {}, {}, {}, {}),
         )
     }
 }

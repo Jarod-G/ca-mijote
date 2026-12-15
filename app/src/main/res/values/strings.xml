@@ -47,7 +47,7 @@
     <string name="settings_exact_alarm_action">Autoriser</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_step">Étape %1$d sur %2$d</string>
+    
     <string name="onboarding_welcome_title">Bienvenue dans Ça mijote</string>
     <string name="onboarding_welcome_body">Une notification une heure avant chaque repas, avec le plat et le dessert. Plus besoin d’y penser.</string>
     <string name="onboarding_enable_notifications">Activer les notifications</string>
@@ -171,4 +171,19 @@
     <string name="dishes_empty_title">Ta bibliothèque est vide</string>
     <string name="dishes_no_match_emoji">🔍</string>
     <string name="dishes_no_match_title">Aucun plat trouvé</string>
+    <string name="emoji_schedules">🕒</string>
+    <string name="emoji_lead">⏰</string>
+    <string name="emoji_fun">🎭</string>
+    <string name="emoji_appearance">🎨</string>
+    <string name="emoji_alarms">🔔</string>
+    <string name="settings_fun_section">Petit mot du chef</string>
+    <string name="settings_appearance_title">Apparence</string>
+    <string name="settings_dynamic_colors">Couleurs dynamiques</string>
+    <string name="settings_dynamic_colors_hint">Reprend les couleurs de ton fond d’écran (Android 12 et +). Désactivé, l’app garde ses couleurs chaleureuses.</string>
+    <string name="onboarding_emoji_welcome">🍲</string>
+    <string name="onboarding_emoji_schedules">🕒</string>
+    <string name="onboarding_emoji_reminders">🔔</string>
+    <string name="onboarding_feature_notif">🔔  Un rappel avant chaque repas</string>
+    <string name="onboarding_feature_voice">🎤  Tes plats ajoutés à la voix</string>
+    <string name="onboarding_feature_plan">📅  Deux semaines sous les yeux</string>
 </resources>
